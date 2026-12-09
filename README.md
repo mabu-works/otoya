@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [otoya.vercel.app](https://otoya.vercel.app)（Vercel、静的ホスティング） |
 | 実装 | HTML / CSS / JavaScript（Web Audio API、外部リソース不使用） |
@@ -46,7 +46,7 @@
 - 全音源を最大音量で重ねても割れないよう、マスター段にしきい値 -2dB・比 20:1 のコンプレッサーを安全弁として挿入
 - 開始・停止は短いフェードでつなぎ、クリックノイズを防ぎます
 - 純粋ロジック（プリセット・音量変換・保存形式・タイマー表示）は `js/mixer-core.js` に分離し、`npm test` で検証しています
-- PWA：`manifest.webmanifest` と `sw.js`（同一オリジン GET をキャッシュファーストで配信、キャッシュ名 `otoya-v1`）
+- PWA：`manifest.webmanifest` と `sw.js`（同一オリジン GET をキャッシュファーストで配信、キャッシュ名 `otoya-v2`）
 - アイコンは角丸＋日本語1文字の PNG（192px / 512px）
 
 ## 📁 ファイル構成

@@ -20,29 +20,30 @@ try {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- 🧭 トップバー -->
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">🎧 おとや</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-<!-- 🏠 ヘッダー -->
 <header class="site-header" id="top">
-  <h1>🎧 おとや</h1>
-  <p class="subtitle">環境音ミキサー ― 音源なしで合成しています</p>
+  <nav class="topbar" aria-label="サイト">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">おとや</a>
+      <span class="topbar-links">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+      </span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>おとや</h1>
+    <p class="subtitle">環境音ミキサー ― 音源なしで合成しています</p>
+  </div>
 </header>
 
-<!-- 📄 メイン -->
-<main>
-  <section class="panel master-panel">
+<main id="main">
+  <section class="panel master-panel" aria-label="再生とスリープタイマー">
     <button id="masterBtn" class="master-btn" type="button">▶ すべて再生</button>
     <div class="timer-box">
-      <span class="timer-label">スリープタイマー</span>
-      <div class="timer-btns" role="group" aria-label="スリープタイマー">
+      <span class="timer-label" id="timerLabel">スリープタイマー</span>
+      <div class="timer-btns" role="group" aria-labelledby="timerLabel">
         <button type="button" class="chip" data-timer="15">15分</button>
         <button type="button" class="chip" data-timer="30">30分</button>
         <button type="button" class="chip" data-timer="60">60分</button>
@@ -52,8 +53,8 @@ try {
     </div>
   </section>
 
-  <section class="panel">
-    <h2>プリセット</h2>
+  <section class="panel" id="presets" aria-labelledby="presets-heading">
+    <h2 id="presets-heading">プリセット</h2>
     <div class="preset-btns">
       <button type="button" class="preset-btn" data-preset="focus">📚 集中</button>
       <button type="button" class="preset-btn" data-preset="relax">🌿 リラックス</button>
@@ -61,16 +62,21 @@ try {
     </div>
   </section>
 
-  <section class="panel">
-    <h2>サウンド</h2>
+  <section class="panel" id="sounds" aria-labelledby="sounds-heading">
+    <h2 id="sounds-heading">サウンド</h2>
     <div id="soundList" class="sound-list"></div>
     <p class="hint">各サウンドは個別にON/OFFと音量を調整できます。複数を同時に重ねられます。設定は自動で保存されます。</p>
   </section>
 </main>
 
-<!-- 📎 フッター -->
 <footer class="site-footer">
-  <p>おとや ― Web Audio APIでリアルタイム合成（音源ファイル不使用）</p>
+  <p class="footer-brand">おとや</p>
+  <p class="footer-desc">環境音ミキサー ― Web Audio APIでリアルタイム合成（音源ファイル不使用）</p>
+  <nav class="footer-nav" aria-label="フッター">
+    <a href="#top">トップ</a>
+    <a href="#presets">プリセット</a>
+    <a href="#sounds">サウンド</a>
+  </nav>
 </footer>
 
 <script src="js/mixer-core.js"></script>
