@@ -1,7 +1,7 @@
 "use strict";
 
 // ==========================================
-// おとや ― 環境音ミキサー
+// 🎵 おとや ― 環境音ミキサー
 // 音源ファイルを一切使わず、Web Audio API で環境音を
 // リアルタイム合成して重ね掛け再生する。
 // 純粋ロジックは js/mixer-core.js に分離している。
@@ -11,12 +11,12 @@ const Core = window.OtoyaCore;
 const STORAGE_KEY = Core.STORAGE_KEY;
 
 // ==========================================
-// ノイズバッファ（全サウンドで共有）
+// 🔊 ノイズバッファ（全サウンドで共有）
 // ==========================================
 
 let cachedNoiseBuffer = null;
 
-// 2秒のホワイトノイズバッファを作る
+// 🔊 2秒のホワイトノイズバッファを作る
 function createNoiseBuffer(ctx) {
   const length = ctx.sampleRate * 2;
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
@@ -25,7 +25,7 @@ function createNoiseBuffer(ctx) {
   return buffer;
 }
 
-// 共有ノイズバッファを返す（サンプルレートが変わったら作り直す）
+// 🔊 共有ノイズバッファを返す（サンプルレートが変わったら作り直す）
 function sharedNoiseBuffer(ctx) {
   if (!cachedNoiseBuffer || cachedNoiseBuffer.sampleRate !== ctx.sampleRate) {
     cachedNoiseBuffer = createNoiseBuffer(ctx);
@@ -33,7 +33,7 @@ function sharedNoiseBuffer(ctx) {
   return cachedNoiseBuffer;
 }
 
-// ループ再生用のノイズソースを作る
+// 🔊 ループ再生用のノイズソースを作る
 function loopingNoise(ctx) {
   const source = ctx.createBufferSource();
   source.buffer = sharedNoiseBuffer(ctx);
@@ -41,7 +41,7 @@ function loopingNoise(ctx) {
   return source;
 }
 
-// LFO（低周波オシレータ）をパラメータへ接続して開始する
+// 🔌 LFO（低周波オシレータ）をパラメータへ接続して開始する
 function startLfo(ctx, frequency, depth, target) {
   const osc = ctx.createOscillator();
   osc.frequency.value = frequency;
@@ -53,12 +53,12 @@ function startLfo(ctx, frequency, depth, target) {
 }
 
 // ==========================================
-// サウンド合成レシピ
+// 🎵 サウンド合成レシピ
 // 各レシピは out（個別ゲイン）へ接続し、stop() を持つハンドルを返す。
 // ==========================================
 
 const BUILDERS = {
-  // 雨：高域を残したホワイトノイズ
+  // 🌧️ 雨：高域を残したホワイトノイズ
   rain(ctx, out) {
     const src = loopingNoise(ctx);
     const lowpass = ctx.createBiquadFilter();
@@ -78,7 +78,7 @@ const BUILDERS = {
     };
   },
 
-  // 波：約12秒周期で寄せては返すうねりを LFO で付ける
+  // 🌊 波：約12秒周期で寄せては返すうねりを LFO で付ける
   waves(ctx, out) {
     const src = loopingNoise(ctx);
     const lowpass = ctx.createBiquadFilter();
@@ -102,7 +102,7 @@ const BUILDERS = {
     };
   },
 
-  // 風：バンドパスの中心周波数を揺らして吹き抜ける感じにする
+  // 🌬️ 風：バンドパスの中心周波数を揺らして吹き抜ける感じにする
   wind(ctx, out) {
     const src = loopingNoise(ctx);
     const bandpass = ctx.createBiquadFilter();
@@ -126,7 +126,7 @@ const BUILDERS = {
     };
   },
 
-  // 焚き火：低い唸り＋ランダムなパチパチ（バーストを焼き込んだループ）
+  // 🔥 焚き火：低い唸り＋ランダムなパチパチ（バーストを焼き込んだループ）
   bonfire(ctx, out) {
     const rumble = loopingNoise(ctx);
     const rumbleFilter = ctx.createBiquadFilter();
@@ -137,7 +137,7 @@ const BUILDERS = {
     rumble.connect(rumbleFilter).connect(rumbleGain).connect(out);
     rumble.start();
 
-    // 3秒分のバッファに、不規則な間隔で減衰バーストを置く。
+    // 🗄️ 3秒分のバッファに、不規則な間隔で減衰バーストを置く。
     // 末尾に掛かるバーストは先頭へ巻き戻して書き、ループの継ぎ目で
     // クリック音が出ないようにする。
     const length = ctx.sampleRate * 3;
@@ -172,7 +172,7 @@ const BUILDERS = {
     };
   },
 
-  // 電車：走行ノイズ＋「ガタン・ゴトン」のリズムを焼き込んだループ
+  // 🚃 電車：走行ノイズ＋「ガタン・ゴトン」のリズムを焼き込んだループ
   train(ctx, out) {
     const base = loopingNoise(ctx);
     const baseFilter = ctx.createBiquadFilter();
@@ -183,7 +183,7 @@ const BUILDERS = {
     base.connect(baseFilter).connect(baseGain).connect(out);
     base.start();
 
-    // 1.6秒に2組（0.24秒間隔）の継ぎ目音を入れる。
+    // 🚃 1.6秒に2組（0.24秒間隔）の継ぎ目音を入れる。
     // ノイズを一次ローパスでなまらせて「ドン」という質感にする。
     const duration = 1.6;
     const length = Math.floor(ctx.sampleRate * duration);
@@ -224,7 +224,7 @@ const BUILDERS = {
     };
   },
 
-  // 夜の虫：サイン波の短いパルス列を不規則な間隔・定位で鳴らす
+  // 🦗 夜の虫：サイン波の短いパルス列を不規則な間隔・定位で鳴らす
   insects(ctx, out) {
     let alive = true;
     let timer = null;
@@ -238,7 +238,7 @@ const BUILDERS = {
       const gain = ctx.createGain();
       gain.gain.value = 0;
 
-      // 対応環境では左右へ少し振って広がりを出す
+      // 📌 対応環境では左右へ少し振って広がりを出す
       const panner = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
       if (panner) {
         panner.pan.value = Math.random() * 1.4 - 0.7;
@@ -247,7 +247,7 @@ const BUILDERS = {
         osc.connect(gain).connect(out);
       }
 
-      // 3〜5回のパルスで「リリリッ」という鳴き声にする
+      // 🦗 3〜5回のパルスで「リリリッ」という鳴き声にする
       const pulses = 3 + Math.floor(Math.random() * 3);
       const volume = 0.12 + Math.random() * 0.1;
       for (let i = 0; i < pulses; i++) {
@@ -272,12 +272,12 @@ const BUILDERS = {
 };
 
 // ==========================================
-// 状態の読み書き
+// 🗂️ 状態の読み書き
 // ==========================================
 
 let state = loadState();
 
-// 保存済み設定を読む（localStorage が使えない環境では初期状態）
+// 💾 保存済み設定を読む（localStorage が使えない環境では初期状態）
 function loadState() {
   let raw = null;
   try {
@@ -288,31 +288,31 @@ function loadState() {
   return Core.parseState(raw);
 }
 
-// 現在の設定を保存する（失敗しても再生は続ける）
+// 💾 現在の設定を保存する（失敗しても再生は続ける）
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, Core.serializeState(state));
   } catch (e) {
-    /* 保存できない環境ではその場の設定として扱う */
+    /* 💾 保存できない環境ではその場の設定として扱う */
   }
 }
 
 // ==========================================
-// 再生エンジン
+// ▶️ 再生エンジン
 // ==========================================
 
 let audioCtx = null;
 let masterBus = null;
 const playing = new Map(); // id -> { handle, gainNode }
 
-// AudioContext とマスターバスを用意する（初回のみ）
+// 🎛️ AudioContext とマスターバスを用意する（初回のみ）
 function ensureContext() {
   if (!audioCtx) {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioCtor();
     masterBus = audioCtx.createGain();
     masterBus.gain.value = 0.9;
-    // 全サウンド最大音量でも割れないよう、しきい値付近だけを
+    // 🔊 全サウンド最大音量でも割れないよう、しきい値付近だけを
     // 強く抑えるコンプレッサーを安全弁として挟む。
     const guard = audioCtx.createDynamicsCompressor();
     guard.threshold.value = -2;
@@ -327,7 +327,7 @@ function ensureContext() {
   return audioCtx;
 }
 
-// 1つのサウンドを開始する（開始は短いフェードイン）
+// 🎚️ 1つのサウンドを開始する（開始は短いフェードイン）
 function startSound(id) {
   if (playing.has(id)) return;
   ensureContext();
@@ -339,7 +339,7 @@ function startSound(id) {
   playing.set(id, { handle, gainNode });
 }
 
-// 1つのサウンドを止める（短くフェードアウトしてから解放）
+// 🎚️ 1つのサウンドを止める（短くフェードアウトしてから解放）
 function stopSound(id) {
   const entry = playing.get(id);
   if (!entry) return;
@@ -350,7 +350,7 @@ function stopSound(id) {
     entry.gainNode.gain.setValueAtTime(entry.gainNode.gain.value, now);
     entry.gainNode.gain.setTargetAtTime(0, now, 0.07);
   } catch (e) {
-    /* フェードできない場合も下の停止処理は行う */
+    /* 🎚️ フェードできない場合も下の停止処理は行う */
   }
   setTimeout(() => {
     try {
@@ -362,7 +362,7 @@ function stopSound(id) {
   }, 300);
 }
 
-// 再生中のサウンドへ音量変更を即時反映する
+// 🔊 再生中のサウンドへ音量変更を即時反映する
 function applyLiveVolume(id) {
   const entry = playing.get(id);
   if (entry && audioCtx) {
@@ -370,7 +370,7 @@ function applyLiveVolume(id) {
   }
 }
 
-// 状態どおりに再生・停止と音量をそろえる
+// 🗂️ 状態どおりに再生・停止と音量をそろえる
 function syncPlayback() {
   for (const sound of Core.SOUNDS) {
     if (state[sound.id].on) {
@@ -384,7 +384,7 @@ function syncPlayback() {
   refreshMasterButton();
 }
 
-// 全サウンドを OFF にして止める（スリープタイマー用）
+// ⏹️ 全サウンドを OFF にして止める（スリープタイマー用）
 function stopAll() {
   for (const sound of Core.SOUNDS) {
     state[sound.id].on = false;
@@ -395,14 +395,14 @@ function stopAll() {
 }
 
 // ==========================================
-// UI 構築と更新
+// 🖥️ UI 構築と更新
 // ==========================================
 
 const listEl = document.getElementById("soundList");
 const masterBtn = document.getElementById("masterBtn");
 const rowRefs = {};
 
-// サウンド行（スイッチ・名前・音量表示・スライダー）を組み立てる
+// 🧩 サウンド行（スイッチ・名前・音量表示・スライダー）を組み立てる
 function buildRows() {
   for (const sound of Core.SOUNDS) {
     const row = document.createElement("div");
@@ -428,7 +428,7 @@ function buildRows() {
     slider.step = "1";
     slider.setAttribute("aria-label", sound.name + "の音量");
 
-    // スイッチ: ON にしたとき音量 0 のままなら 60 へ戻す
+    // 🔘 スイッチ: ON にしたとき音量 0 のままなら 60 へ戻す
     toggle.addEventListener("click", () => {
       state[sound.id].on = !state[sound.id].on;
       if (state[sound.id].on && state[sound.id].vol === 0) {
@@ -439,7 +439,7 @@ function buildRows() {
       refreshUI();
     });
 
-    // スライダー: 音量を上げたら自動で ON、再生中は即時反映
+    // 🎚️ スライダー: 音量を上げたら自動で ON、再生中は即時反映
     slider.addEventListener("input", () => {
       state[sound.id].vol = Number(slider.value);
       if (state[sound.id].vol > 0 && !state[sound.id].on) {
@@ -457,7 +457,7 @@ function buildRows() {
   }
 }
 
-// 各行の表示を状態へ合わせる
+// 🗂️ 各行の表示を状態へ合わせる
 function refreshUI() {
   for (const sound of Core.SOUNDS) {
     const refs = rowRefs[sound.id];
@@ -470,12 +470,12 @@ function refreshUI() {
   refreshMasterButton();
 }
 
-// マスターボタンの表示（再生中のみ「すべて停止」）
+// 🔘 マスターボタンの表示（再生中のみ「すべて停止」）
 function refreshMasterButton() {
   masterBtn.textContent = playing.size > 0 ? "⏸ すべて停止" : "▶ すべて再生";
 }
 
-// マスター: 再生中なら全停止（ON/OFF 設定は保持）、停止中なら状態どおり再生
+// 🎛️ マスター: 再生中なら全停止（ON/OFF 設定は保持）、停止中なら状態どおり再生
 masterBtn.addEventListener("click", () => {
   if (playing.size > 0) {
     for (const id of Array.from(playing.keys())) stopSound(id);
@@ -486,7 +486,7 @@ masterBtn.addEventListener("click", () => {
 });
 
 // ==========================================
-// プリセット
+// 🎛️ プリセット
 // ==========================================
 
 document.querySelectorAll("[data-preset]").forEach((button) => {
@@ -501,7 +501,7 @@ document.querySelectorAll("[data-preset]").forEach((button) => {
 });
 
 // ==========================================
-// スリープタイマー
+// ⏰ スリープタイマー
 // ==========================================
 
 const timerStatusEl = document.getElementById("timerStatus");
@@ -509,14 +509,14 @@ const timerChips = document.querySelectorAll("[data-timer]");
 let timerDeadline = null;
 let timerTicker = null;
 
-// アクティブなチップ表示をそろえる
+// ⚙️ アクティブなチップ表示をそろえる
 function markActiveChip(minutes) {
   timerChips.forEach((chip) => {
     chip.classList.toggle("active", Number(chip.dataset.timer) === minutes);
   });
 }
 
-// タイマーを解除する
+// ⏰ タイマーを解除する
 function clearSleepTimer() {
   timerDeadline = null;
   if (timerTicker) {
@@ -527,7 +527,7 @@ function clearSleepTimer() {
   markActiveChip(0);
 }
 
-// タイマーを設定する（0 分は解除）
+// ⏰ タイマーを設定する（0 分は解除）
 function setSleepTimer(minutes) {
   if (timerTicker) {
     clearInterval(timerTicker);
@@ -558,7 +558,7 @@ timerChips.forEach((chip) => {
 });
 
 // ==========================================
-// テーマ切り替え（見た目のみ）
+// 🌙 テーマ切り替え（見た目のみ）
 // ==========================================
 
 (function initThemeToggle() {
@@ -568,7 +568,7 @@ timerChips.forEach((chip) => {
     root.setAttribute("data-theme", theme);
     if (button) button.textContent = theme === "light" ? "☀️" : "🌙";
   }
-  // 先行スクリプトが付けた属性を優先し、なければ保存値を読む
+  // 🌙 先行スクリプトが付けた属性を優先し、なければ保存値を読む
   let current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
     try {
@@ -585,14 +585,14 @@ timerChips.forEach((chip) => {
       try {
         localStorage.setItem(Core.THEME_KEY, next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }
 })();
 
 // ==========================================
-// 初期化
+// 🚀 初期化
 // ==========================================
 
 buildRows();
