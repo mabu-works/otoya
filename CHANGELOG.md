@@ -2,6 +2,15 @@
 
 更新履歴はこのファイルに記録します。見出しは `v版（YYYY-MM-DD）`、分類は 追加 / 変更 / 修正 / 削除 を使います。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形基準を新設（`.prettierrc` / `.editorconfig`：インデント2スペース・ダブルクォート・セミコロンあり・LF・行幅100・最終行改行）し、HTML / CSS / JavaScript / JSON（`package.json`・`manifest.webmanifest`）の全ファイルを Prettier で統一整形（ロジック・期待値・文言の変更なし、テスト18件パスで確認）
+- ディレクトリ構造は点検の結果、既に小規模ツールサイト群の共通型（ルートに `index.html` / `style.css` / `app.js` / `sw.js` / `manifest.webmanifest`、純粋ロジックは `js/`、アイコンは `icons/`、テストは `tests/`）に揃っていたため、公開URLと資産パスは変更なし
+- Service Worker のキャッシュ名を `otoya-v2.0.1` に更新し、整形後の資産を確実に配信（旧キャッシュは自動で削除される）
+- DESIGN.md の現行キャッシュ名表記を実態に合わせて修正
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

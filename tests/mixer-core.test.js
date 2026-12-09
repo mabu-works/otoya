@@ -9,10 +9,7 @@ const Core = require("../js/mixer-core.js");
 
 // 🔊 浮動小数点の近似比較
 function closeTo(actual, expected) {
-  assert.ok(
-    Math.abs(actual - expected) < 1e-12,
-    `expected ${actual} to be close to ${expected}`
-  );
+  assert.ok(Math.abs(actual - expected) < 1e-12, `expected ${actual} to be close to ${expected}`);
 }
 
 test("保存キーは既存ユーザーのデータを引き継ぐため固定", () => {
@@ -23,11 +20,11 @@ test("保存キーは既存ユーザーのデータを引き継ぐため固定",
 test("サウンドは6種で順序と名前が固定", () => {
   assert.deepEqual(
     Core.SOUNDS.map((s) => s.id),
-    ["rain", "waves", "wind", "bonfire", "train", "insects"]
+    ["rain", "waves", "wind", "bonfire", "train", "insects"],
   );
   assert.deepEqual(
     Core.SOUNDS.map((s) => s.name),
-    ["🌧 雨", "🌊 波", "🍃 風", "🔥 焚き火", "🚃 電車", "🦗 夜の虫"]
+    ["🌧 雨", "🌊 波", "🍃 風", "🔥 焚き火", "🚃 電車", "🦗 夜の虫"],
   );
 });
 
@@ -76,7 +73,14 @@ test("初期状態は雨のみ ON・音量55、それ以外は OFF・音量60", 
   for (const id of ["waves", "wind", "bonfire", "train", "insects"]) {
     assert.deepEqual(state[id], { on: false, vol: 60 });
   }
-  assert.deepEqual(Object.keys(state).sort(), ["bonfire", "insects", "rain", "train", "waves", "wind"]);
+  assert.deepEqual(Object.keys(state).sort(), [
+    "bonfire",
+    "insects",
+    "rain",
+    "train",
+    "waves",
+    "wind",
+  ]);
 });
 
 test("parseState は null / 空文字で初期状態を返す", () => {
@@ -110,7 +114,7 @@ test("parseState は音量を 0〜100 に丸め、真偽値を正規化する", 
       waves: { on: 0, vol: -5 },
       wind: { on: true, vol: "abc" },
       bonfire: { on: false, vol: "40" },
-    })
+    }),
   );
   assert.deepEqual(state.rain, { on: true, vol: 100 });
   assert.deepEqual(state.waves, { on: false, vol: 0 });
@@ -119,9 +123,7 @@ test("parseState は音量を 0〜100 に丸め、真偽値を正規化する", 
 });
 
 test("parseState は未知のサウンド ID を無視する", () => {
-  const state = Core.parseState(
-    JSON.stringify({ thunder: { on: true, vol: 90 } })
-  );
+  const state = Core.parseState(JSON.stringify({ thunder: { on: true, vol: 90 } }));
   assert.equal("thunder" in state, false);
   assert.deepEqual(state, Core.defaultState());
 });
@@ -159,7 +161,7 @@ test("applyPreset relax / sleep の ON 構成", () => {
   const relax = Core.applyPreset(Core.defaultState(), "relax");
   assert.deepEqual(
     Core.SOUNDS.filter((s) => relax[s.id].on).map((s) => s.id),
-    ["waves", "wind", "bonfire", "insects"]
+    ["waves", "wind", "bonfire", "insects"],
   );
   assert.equal(relax.waves.vol, 60);
   assert.equal(relax.bonfire.vol, 45);
@@ -169,7 +171,7 @@ test("applyPreset relax / sleep の ON 構成", () => {
   const sleep = Core.applyPreset(Core.defaultState(), "sleep");
   assert.deepEqual(
     Core.SOUNDS.filter((s) => sleep[s.id].on).map((s) => s.id),
-    ["rain", "waves", "insects"]
+    ["rain", "waves", "insects"],
   );
   assert.equal(sleep.rain.vol, 35);
   assert.equal(sleep.waves.vol, 30);

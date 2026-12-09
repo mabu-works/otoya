@@ -16,7 +16,7 @@
 | `style.css` | テーマ変数（ダーク既定 / ライト）とレイアウト |
 | `js/mixer-core.js` | 純粋ロジック（DOM・Web Audio 非依存、Node からも読める） |
 | `app.js` | 合成エンジン（AudioContext 管理・各サウンドのレシピ）と UI |
-| `sw.js` | 殻のキャッシュ（キャッシュ名 `otoya-v1`） |
+| `sw.js` | 殻のキャッシュ（キャッシュ名 `otoya-v2.0.1`） |
 | `manifest.webmanifest` | PWA マニフェスト |
 | `tests/mixer-core.test.js` | 純粋ロジックのユニットテスト（`npm test`） |
 

@@ -85,10 +85,7 @@
     const next = {};
     for (const sound of SOUNDS) {
       const vol = preset[sound.id] || 0;
-      next[sound.id] =
-        vol > 0
-          ? { on: true, vol: vol }
-          : { on: false, vol: state[sound.id].vol };
+      next[sound.id] = vol > 0 ? { on: true, vol: vol } : { on: false, vol: state[sound.id].vol };
     }
     return next;
   }
